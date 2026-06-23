@@ -1,0 +1,432 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韩影 · 作品集 | 戏剧影视美术设计</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif;background:#0a0a0a;color:#e8e8e8;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#141414}
+::-webkit-scrollbar-thumb{background:#444;border-radius:3px}
+.section-label{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:#888;margin-bottom:8px}
+h2.section-title{font-size:2rem;font-weight:300;letter-spacing:2px;margin-bottom:48px}
+h2.section-title em{font-style:normal;color:#c9a96e}
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:64px;gap:16px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-logo{font-size:1.1rem;font-weight:600;letter-spacing:2px;color:#c9a96e;white-space:nowrap;flex-shrink:0}
+.nav-logo small{font-weight:300;font-size:.85rem;color:#666;margin-left:4px}
+.nav-links{display:flex;gap:2px;flex-shrink:0}
+.nav-links a{white-space:nowrap;padding:8px 14px;font-size:.8rem;letter-spacing:.5px;color:#999;border-radius:4px;transition:all .25s}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(201,169,110,.12)}
+.nav-links a.cat-label{color:#555;font-size:.65rem;letter-spacing:2px;pointer-events:none;padding:8px 6px 8px 16px}
+.nav-toggle{display:none;background:none;border:none;color:#ccc;font-size:1.4rem;cursor:pointer;margin-left:auto;padding:4px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 24px 80px;position:relative;background:radial-gradient(ellipse at 50% 40%,#1a1510 0%,#0a0a0a 70%)}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,169,110,.3),transparent)}
+.hero-name{font-size:clamp(3.2rem,8vw,6.5rem);font-weight:400;letter-spacing:6px;margin-bottom:8px;line-height:1.1}
+.hero-name em{font-style:normal;font-weight:500;color:#c9a96e}
+.hero-sub{font-size:1.05rem;color:#aaa;letter-spacing:3px;margin-bottom:6px}
+.hero-tag{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;margin-top:24px;font-size:.85rem;color:#777}
+.hero-tag span{display:flex;align-items:center;gap:6px}
+.hero-tag .dot{width:4px;height:4px;border-radius:50%;background:#c9a96e;display:inline-block}
+.hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:32px 48px;margin-top:48px}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:1.8rem;font-weight:300;color:#c9a96e;letter-spacing:1px}
+.hero-stat .lbl{font-size:.75rem;color:#666;letter-spacing:1px;margin-top:2px}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:#555;font-size:.7rem;letter-spacing:3px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.section{padding:100px 24px;max-width:1400px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:64px}
+.work-grid{display:grid;grid-template-columns:1fr;gap:80px}
+.work-card{opacity:0;transform:translateY(40px);transition:all .7s cubic-bezier(.22,1,.36,1)}
+.work-card.visible{opacity:1;transform:translateY(0)}
+.work-card-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.work-card-inner .work-video.portrait{align-self:start;margin-top:20px}
+.work-card-inner.reverse{direction:rtl}
+.work-card-inner.reverse>*{direction:ltr}
+.work-number{font-size:.7rem;color:#555;letter-spacing:3px;margin-bottom:4px;display:flex;align-items:center;gap:10px}.work-badge{display:inline-block;font-size:.6rem;letter-spacing:1px;padding:2px 10px;border-radius:10px;font-weight:500}.work-badge.live{background:rgba(56,189,248,.15);color:#38bdf8;border:1px solid rgba(56,189,248,.25)}.work-badge.ai{background:rgba(192,132,252,.15);color:#c084fc;border:1px solid rgba(192,132,252,.25)}.work-badge.test{background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.2)}.work-badge.dream{background:rgba(244,114,182,.15);color:#f472b6;border:1px solid rgba(244,114,182,.25)}
+.work-title{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:300;letter-spacing:3px;margin-bottom:8px}
+.work-title em{font-style:normal;color:#c9a96e}
+.work-role{color:#c9a96e;font-size:.85rem;letter-spacing:1px;margin-bottom:4px}
+.work-desc{color:#999;font-size:.9rem;line-height:1.7;margin-top:12px}
+.work-data{display:flex;flex-wrap:wrap;gap:16px 24px;margin-top:16px}
+.work-data-item{font-size:.8rem}
+.work-data-item .val{color:#c9a96e;font-weight:500}
+.work-data-item .lbl{color:#666}
+.work-video{position:relative;border-radius:8px;overflow:hidden;background:#1a1a1a;aspect-ratio:16/9}.work-video.portrait{aspect-ratio:9/16;max-height:70vh;justify-self:center}
+.work-video video{width:100%;height:100%;object-fit:cover;display:block}
+.work-video .placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#444;transition:.3s;background:#141414;cursor:pointer}
+.work-video .placeholder:hover{background:#1c1c1c}
+.work-video .placeholder .icon{font-size:2.4rem;opacity:.3}
+.work-video .placeholder .txt{font-size:.8rem;letter-spacing:2px}
+.work-video .image-grid{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#0a0a0a}.work-video.portrait .image-grid{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.work-video .image-grid img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;transition:opacity .2s}
+.work-video .image-grid img:hover{opacity:.85}
+.divider{width:60px;height:1px;background:linear-gradient(90deg,#c9a96e,transparent);margin:12px 0}
+.about-section{background:linear-gradient(180deg,#0e0e0e 0%,#0a0a0a 100%);padding:100px 24px;border-top:1px solid rgba(255,255,255,.04)}
+.about-inner{max-width:1400px;margin:0 auto}
+.about-grid{display:grid;grid-template-columns:2fr 3fr;gap:64px}
+.about-info h3{font-size:1.3rem;font-weight:300;letter-spacing:2px;margin-bottom:20px}
+.about-info h3 em{font-style:normal;color:#c9a96e}
+.about-item{display:flex;gap:12px;margin-bottom:12px;font-size:.88rem}
+.about-item .label{color:#777;min-width:64px;flex-shrink:0}
+.about-item .value{color:#ccc}
+.about-detail h4{font-size:.75rem;letter-spacing:3px;color:#666;margin-bottom:20px}
+.about-detail .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.about-detail .tag{padding:5px 14px;border:1px solid rgba(255,255,255,.08);border-radius:20px;font-size:.78rem;color:#aaa}
+.about-detail .tag:hover{border-color:#c9a96e;color:#c9a96e}
+.award-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.award-list li{font-size:.82rem;color:#999;padding-left:12px;position:relative}
+.award-list li::before{content:'---';position:absolute;left:0;color:#555}
+.contact-section{padding:80px 24px;text-align:center;border-top:1px solid rgba(255,255,255,.04)}
+.contact-section h3{font-size:1.1rem;font-weight:300;letter-spacing:3px;margin-bottom:24px}
+.contact-section h3 em{font-style:normal;color:#c9a96e}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:24px 40px;font-size:.88rem;color:#888}
+.contact-links a:hover{color:#c9a96e}
+.footer{padding:32px 24px;text-align:center;font-size:.72rem;color:#444;letter-spacing:1px}
+@media(max-width:900px){
+.work-card-inner{grid-template-columns:1fr;gap:24px}
+.work-card-inner.reverse{direction:ltr}
+.about-grid{grid-template-columns:1fr;gap:40px}
+.award-list{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+.nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:rgba(10,10,10,.96);flex-direction:column;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.06);max-height:60vh;overflow-y:auto}
+.nav-links.open{display:flex}
+.nav-links a{padding:12px 14px}
+.nav-links a.cat-label{padding:16px 14px 4px}
+.nav-toggle{display:block}
+.hero-name{letter-spacing:4px}
+.hero-stats{gap:20px 28px}
+.hero-stat .num{font-size:1.4rem}
+.section{padding:64px 16px}
+.work-data{flex-direction:column;gap:8px}
+.contact-links{flex-direction:column;gap:12px}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+<div class="nav-inner">
+<div class="nav-logo">韩影<small>· 作品集</small></div>
+<button class="nav-toggle" id="navToggle" aria-label="菜单">&#9776;</button>
+<div class="nav-links" id="navLinks">
+<span class="cat-label">商业作品</span>
+<a href="#work-1" data-target="work-1">梅子黄时雨</a>
+<a href="#work-2" data-target="work-2">边境来了真千金</a>
+<a href="#work-3" data-target="work-3">AI 万亿继承人</a>
+<a href="#work-4" data-target="work-4">AI 退婚之后</a>
+<a href="#work-5" data-target="work-5">AI 剑心</a>
+<a href="#work-6" data-target="work-6">AI 海外短剧</a>
+<a href="#work-7" data-target="work-7">AI 试题一</a>
+<span class="cat-label">学生短片</span>
+<a href="#work-8" data-target="work-8">香火</a>
+<a href="#work-9" data-target="work-9">偶遇</a>
+<a href="#work-10" data-target="work-10">此屋彼树</a>
+<a href="#work-11" data-target="work-11">万里无云</a>
+<a href="#work-12" data-target="work-12">白夜</a>
+<a href="#work-13" data-target="work-13">AI 观火者</a>
+</div>
+</div>
+</nav>
+<section class="hero">
+<p class="hero-sub">武汉设计工程学院 成龙影视学院</p>
+<h1 class="hero-name"><em>韩影</em> · PORTFOLIO</h1>
+<p class="hero-sub" style="font-size:.9rem;color:#888;margin-top:4px">戏剧影视美术设计（影视方向） · 2026届</p>
+<div class="hero-tag">
+<span><span class="dot"></span> GPA 3.6 / 专业前3%</span>
+<span><span class="dot"></span> 中共党员</span>
+<span><span class="dot"></span> 13部作品</span>
+<span><span class="dot"></span> 抖音累计播放4亿+</span>
+</div>
+<div class="hero-stats">
+<div class="hero-stat"><div class="num">13</div><div class="lbl">影视作品</div></div>
+<div class="hero-stat"><div class="num">4亿+</div><div class="lbl">抖音播放量</div></div>
+<div class="hero-stat"><div class="num">2</div><div class="lbl">创新大赛省级铜奖</div></div>
+<div class="hero-stat"><div class="num">6</div><div class="lbl">学生原创短片</div></div>
+</div>
+<div class="scroll-hint">SCROLL</div>
+</section>
+<section class="section" id="works">
+<div class="section-header">
+<p class="section-label">Portfolio</p>
+<h2 class="section-title">影视美术<em>作品</em></h2>
+</div>
+<div class="work-grid" id="workGrid">
+<div class="work-card" id="work-1">
+<div class="work-card-inner">
+<div class="work-meta">
+<p class="work-number">01 · 商业短剧<span class="work-badge live">实拍</span></p>
+<h3 class="work-title">梅子<em>黄时雨</em></h3>
+<p class="work-role">导演助理</p>
+<div class="divider"></div>
+<p class="work-desc">负责协助导演统筹拍摄现场、调度演员与场务，把控每场戏的节奏与美术呈现。</p>
+<div class="work-data">
+<div class="work-data-item"><span class="val">3907万</span> <span class="lbl">红果热度</span></div>
+<div class="work-data-item"><span class="val">1.9亿</span> <span class="lbl">抖音播放</span></div>
+</div>
+</div>
+<div class="work-video portrait" data-image="1"><img src="./media/《梅子黄时雨》数据.jpg" alt="梅子黄时雨数据" style="width:100%;height:100%;object-fit:contain;background:#0a0a0a"></div>
+</div>
+</div>
+<div class="work-card" id="work-2">
+<div class="work-card-inner reverse">
+<div class="work-meta">
+<p class="work-number">02 · 商业短剧<span class="work-badge live">实拍</span></p>
+<h3 class="work-title">边境来了<em>真千金</em></h3>
+<p class="work-role">道具助理</p>
+<div class="divider"></div>
+<p class="work-desc">负责全剧道具策划与执行，包括背景道具考证、场景陈设布置及特殊道具制作。</p>
+<div class="work-data">
+<div class="work-data-item"><span class="val">4208万</span> <span class="lbl">红果热度</span></div>
+<div class="work-data-item"><span class="val">2.0亿</span> <span class="lbl">抖音播放</span></div>
+</div>
+</div>
+<div class="work-video portrait" data-image="1"><img src="./media/《边境来了真千金》数据.jpg" alt="边境来了真千金数据" style="width:100%;height:100%;object-fit:contain;background:#0a0a0a"></div>
+</div>
+</div>
+<div class="work-card" id="work-3">
+<div class="work-card-inner">
+<div class="work-meta">
+<p class="work-number">03 · 商业短剧<span class="work-badge ai">AI仿真人</span></p>
+<h3 class="work-title">AI 接亲被辱我成了<em>万亿继承人</em></h3>
+<p class="work-role">项目1组组长 · 一卡全流程及全剧资产内审</p>
+<div class="divider"></div>
+<p class="work-desc">独立负责一卡全流程管控及全剧资产内审，协调多部门资源，确保美术风格统一。</p>
+<div class="work-data">
+<div class="work-data-item"><span class="val">4302万</span> <span class="lbl">红果热度</span></div>
+<div class="work-data-item"><span class="val">527.2万</span> <span class="lbl">抖音播放</span></div>
+</div>
+</div>
+<div class="work-video portrait" data-image="1"><img src="./media/《接亲被辱我成了万亿继承人》数据.jpg" alt="万亿继承人数据" style="width:100%;height:100%;object-fit:contain;background:#0a0a0a"></div>
+</div>
+</div>
+<div class="work-card" id="work-4">
+<div class="work-card-inner reverse">
+<div class="work-meta">
+<p class="work-number">04 · 商业短剧<span class="work-badge ai">AI仿真人</span></p>
+<h3 class="work-title">AI 退婚之后，世人皆<em>臣服于我脚下</em></h3>
+<p class="work-role">全流程管控（13-27、32-41集）</p>
+<div class="divider"></div>
+<p class="work-desc">承担中后段核心集数的全流程美术管控，从前期概念设计到现场执行与后期审片。</p>
+<div class="work-data">
+<div class="work-data-item"><span class="val">1681万</span> <span class="lbl">红果热度</span></div>
+<div class="work-data-item"><span class="val">21.9万</span> <span class="lbl">抖音播放</span></div>
+</div>
+</div>
+<div class="work-video portrait" data-image="1"><img src="./media/《退婚之后，世人皆臣服于我脚下》数据.jpg" alt="退婚之后数据" style="width:100%;height:100%;object-fit:contain;background:#0a0a0a"></div>
+</div>
+</div>
+<div class="work-card" id="work-5">
+<div class="work-card-inner">
+<div class="work-meta">
+<p class="work-number">05 · 商业作品<span class="work-badge test">第一集测试</span></p>
+<h3 class="work-title"><em>剑心</em></h3>
+<p class="work-role">待补充</p>
+<div class="divider"></div>
+<p class="work-desc">独立完成的第一个剧集，也是对AI全流程的一次深入熟悉。通过这次实践，让我对AI影视创作产生了更加浓厚的兴趣。</p>
+</div>
+<div class="work-video portrait" data-video="1"><video src="./media/AI《剑心》.mp4" controls preload="metadata"></video></div>
+</div>
+</div>
+<div class="work-card" id="work-6">
+<div class="work-card-inner reverse">
+<div class="work-meta">
+<p class="work-number">06 · 商业作品<span class="work-badge test">第一集测试</span></p>
+<h3 class="work-title">海外<em>短剧</em></h3>
+<p class="work-role">待补充</p>
+<div class="divider"></div>
+<p class="work-desc">首次接触海外短剧的制作节奏和镜头语言，对于海外市场的叙事节奏把控还有待进一步提升。</p>
+</div>
+<div class="work-video portrait" data-video="1"><video src="./media/AI海外短剧.mp4" controls preload="metadata"></video></div>
+</div>
+</div>
+<div class="work-card" id="work-7">
+<div class="work-card-inner">
+<div class="work-meta">
+<p class="work-number">07 · 商业作品<span class="work-badge test">第一集测试</span></p>
+<h3 class="work-title"><em>试题一</em></h3>
+<p class="work-role">待补充</p>
+<div class="divider"></div>
+<p class="work-desc">闲暇时完成的独立试题创作，通过这次实践更加注重人物站位与光影一致性的把控，以及人物前后情绪连贯性的处理。</p>
+</div>
+<div class="work-video portrait" data-video="1"><video src="./media/AI试题一.mp4" controls preload="metadata"></video></div>
+</div>
+</div>
+<div class="work-card" id="work-8">
+<div class="work-card-inner reverse">
+<div class="work-meta">
+<p class="work-number">08 · 学生原创短片<span class="work-badge live">实拍短片</span></p>
+<h3 class="work-title"><em>香火</em></h3>
+<p class="work-role">人物美术 · 妆发和特效妆</p>
+<div class="divider"></div>
+<p class="work-desc">负责剧中人物整体美术设计，包括妆发造型及特效化妆，独立完成主要角色的妆容方案。</p>
+</div>
+<div class="work-video" data-video="1"><video src="./media/短片《香火》.mp4" controls preload="metadata"></video></div>
+</div>
+</div>
+<div class="work-card" id="work-9">
+<div class="work-card-inner">
+<div class="work-meta">
+<p class="work-number">09 · 学生原创短片<span class="work-badge live">实拍短片</span></p>
+<h3 class="work-title"><em>偶遇</em></h3>
+<p class="work-role">场景美术设计</p>
+<div class="divider"></div>
+<p class="work-desc">独立完成全片场景美术设计，从概念图绘制到实景搭建方案。该片获原创短片入围奖。</p>
+<div class="work-data">
+<div class="work-data-item"><span class="val">入围奖</span> <span class="lbl">原创短片</span></div>
+</div>
+</div>
+<div class="work-video" data-video="1"><video src="./media/短片《偶遇》.mp4" controls preload="metadata"></video></div>
+</div>
+</div>
+<div class="work-card" id="work-10">
+<div class="work-card-inner reverse">
+<div class="work-meta">
+<p class="work-number">10 · 长片<span class="work-badge live">实拍</span></p>
+<h3 class="work-title">此屋<em>彼树</em></h3>
+<p class="work-role">主场景设计 · 道具制作</p>
+<div class="divider"></div>
+<p class="work-desc">负责主场景的视觉设计与搭建，并完成片中关键道具的制作，营造出独特的叙事氛围。</p>
+</div>
+<div class="work-video" data-video="1"><video src="./media/长片《此屋彼树》.mp4" controls preload="metadata"></video></div>
+</div>
+</div>
+<div class="work-card" id="work-11">
+<div class="work-card-inner">
+<div class="work-meta">
+<p class="work-number">11 · 学生原创短片<span class="work-badge live">实拍短片</span></p>
+<h3 class="work-title">万里<em>无云</em></h3>
+<p class="work-role">美术指导</p>
+<div class="divider"></div>
+<p class="work-desc">担任全片美术指导，统筹各部门美术方向，统一视觉风格把控美术品质。</p>
+</div>
+<div class="work-video" data-video="1"><video src="./media/短片《万里无云》.mp4" controls preload="metadata"></video></div>
+</div>
+</div>
+<div class="work-card" id="work-12">
+<div class="work-card-inner reverse">
+<div class="work-meta">
+<p class="work-number">12 · 学生原创短片<span class="work-badge live">实拍短片</span></p>
+<h3 class="work-title"><em>白夜</em></h3>
+<p class="work-role">执行美术 · 统筹场景和人物</p>
+<div class="divider"></div>
+<p class="work-desc">协助美术指导完成场景与人物视觉统筹，确保各场景美术元素之间的连贯性。</p>
+</div>
+<div class="work-video" data-video="1"><video src="./media/短片《白夜》.mp4" controls preload="metadata"></video></div>
+</div>
+</div>
+<div class="work-card" id="work-13">
+<div class="work-card-inner">
+<div class="work-meta">
+<p class="work-number">13 · 学生原创短片<span class="work-badge dream">梦核AI原创</span></p>
+<h3 class="work-title">AI <em>观火者</em></h3>
+<p class="work-role">个人原创AI短片</p>
+<div class="divider"></div>
+<p class="work-desc">个人独立完成的AI原创短片，梦核（Dreamcore）超现实主义题材。从脚本、分镜到AI视觉生成全流程独立创作，探索AI工具在影视美术中的边界。目前该片在投奖项阶段。</p>
+</div>
+<div class="work-video" data-video="1"><video src="./media/AI梦核原创短片《观火者》.mp4" controls preload="metadata"></video></div>
+</div>
+</div>
+</div>
+</section>
+<section class="about-section" id="about">
+<div class="about-inner">
+<div class="section-header">
+<p class="section-label">About</p>
+<h2 class="section-title">关于<em>我</em></h2>
+</div>
+<div class="about-grid">
+<div class="about-info">
+<h3><em>韩影</em> · 戏剧影视美术设计</h3>
+<div class="about-item"><span class="label">出生</span><span class="value">2003.05</span></div>
+<div class="about-item"><span class="label">电话</span><span class="value">17851590776</span></div>
+<div class="about-item"><span class="label">邮箱</span><span class="value">2109795734@qq.com</span></div>
+<div class="about-item"><span class="label">院校</span><span class="value">武汉设计工程学院 成龙影视学院</span></div>
+<div class="about-item"><span class="label">专业</span><span class="value">戏剧影视美术设计（影视方向） · 本科 · 2026届</span></div>
+<div class="about-item"><span class="label">GPA</span><span class="value">3.6/4.0 · 排名前3%</span></div>
+<div class="about-item"><span class="label">面貌</span><span class="value">中共党员</span></div>
+</div>
+<div class="about-detail">
+<h4>技能与工具</h4>
+<div class="tags">
+<span class="tag">SU</span><span class="tag">CAD</span><span class="tag">PS</span>
+<span class="tag">RB工作流</span><span class="tag">即梦</span><span class="tag">可灵</span>
+<span class="tag">Kimi</span><span class="tag">懒人猫API</span><span class="tag">剪映</span>
+</div>
+<h4>证书与荣誉</h4>
+<ul class="award-list">
+<li>教师资格证（高中美术）</li>
+<li>计算机二级（WPS / MS Office）</li>
+<li>普通话二乙</li>
+<li>国家励志奖学金（2024、2025）</li>
+<li>创新大赛省级铜奖（2024、2025）</li>
+<li>挑战杯大赛省级铜奖（2025）</li>
+<li>职业生涯规划大赛省级铜奖（2024）</li>
+<li>中职创新创业大赛全国优秀奖（2025）</li>
+<li>校三好学生 / 优秀毕业生（2026）</li>
+<li>优秀青年志愿者 / 优秀共青团员</li>
+<li>短片《偶遇》原创短片入围奖</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="contact-section" id="contact">
+<h3><em>联系</em>我</h3>
+<div class="contact-links">
+<a href="tel:17851590776">17851590776</a>
+<a href="mailto:2109795734@qq.com">2109795734@qq.com</a>
+<span>江苏 · 淮安</span>
+</div>
+</section>
+<div class="footer">&copy; 2026 韩影 · 戏剧影视美术设计作品集</div>
+<script>
+const observer = new IntersectionObserver(function(entries) {
+entries.forEach(function(entry) {
+if(entry.isIntersecting) entry.target.classList.add('visible');
+});
+},{threshold:0.15});
+document.querySelectorAll('.work-card').forEach(function(c) { observer.observe(c); });
+var navLinks = document.querySelectorAll('.nav-links a[data-target]');
+var sections = document.querySelectorAll('.work-card');
+function updateNav() {
+var current = '';
+sections.forEach(function(s) { var r = s.getBoundingClientRect(); if(r.top <= 200) current = s.id; });
+navLinks.forEach(function(l) { l.classList.toggle('active', l.dataset.target === current); });
+}
+window.addEventListener('scroll', updateNav, {passive:true});
+document.getElementById('navToggle').addEventListener('click', function() {
+document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(function(l) {
+l.addEventListener('click', function() { document.getElementById('navLinks').classList.remove('open'); });
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
